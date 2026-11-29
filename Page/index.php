@@ -75,7 +75,9 @@ section[id]{scroll-margin-top:80px;} /* agar judul tidak tertutup navbar saat di
 
 /* ---------- 2. HERO ---------- */
 .hero{
-  background:linear-gradient(135deg,var(--primary),#123f8f);
+  background:
+    linear-gradient(135deg,rgba(10,58,130,.82),rgba(6,42,94,.88)),
+    url('<?= BASE_URL ?>/Public/assets/images/hero-welding.jpg') center/cover no-repeat;
   color:#fff;text-align:center;padding:90px 20px;
 }
 .hero h1{font-size:clamp(28px,5vw,48px);line-height:1.25;margin-bottom:16px;}
@@ -89,11 +91,15 @@ section[id]{scroll-margin-top:80px;} /* agar judul tidak tertutup navbar saat di
 .btn-hero.outline{border:2px solid #fff;color:#fff;}
 .btn-hero.outline:hover{background:#fff;color:var(--primary);}
 
-/* ---------- 3. BRAND (strip merek) ---------- */
-.brands{background:#fff;padding:26px 0;border-bottom:1px solid var(--border);}
-.brands .container{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 40px;}
-.brands span{font-size:14px;color:var(--text-soft);}
-.brands strong{font-size:20px;color:var(--primary);}
+/* ---------- 3. BRAND / DISTRIBUTOR (logo merek) ---------- */
+.brands{background:#fff;padding:70px 0;border-top:2px solid var(--border);}
+.brands .dist-title{text-align:center;margin-bottom:44px;}
+.brands .dist-title h2{font-size:30px;color:var(--primary);margin-bottom:8px;}
+.brands .dist-title p{color:var(--text-soft);max-width:560px;margin:0 auto;font-size:15px;}
+.brands .dist-logos{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:center;}
+.brands .dist-logos img{
+  height:60px;width:auto;max-width:170px;object-fit:contain;justify-self:center;
+}
 
 /* ---------- BAGIAN UMUM ---------- */
 .section{padding:80px 0;}
@@ -106,8 +112,9 @@ section[id]{scroll-margin-top:80px;} /* agar judul tidak tertutup navbar saat di
 .about-text h2{color:var(--primary);font-size:30px;margin-bottom:16px;}
 .about-text p{margin-bottom:16px;color:var(--text-soft);}
 .about-text strong{color:var(--text);}
+.about-cards{display:grid;gap:16px;}
 .about-card{
-  background:var(--bg-soft);border-radius:var(--radius);padding:32px;
+  background:var(--bg-soft);border-radius:var(--radius);padding:24px;
   border-left:4px solid var(--accent);
 }
 .about-card h3{color:var(--primary);margin-bottom:8px;}
@@ -126,6 +133,28 @@ section[id]{scroll-margin-top:80px;} /* agar judul tidak tertutup navbar saat di
 }
 .card h3{margin-bottom:10px;color:var(--primary);}
 .card p{color:var(--text-soft);font-size:15px;}
+.spec-title{font-size:18px;color:var(--primary);margin:40px 0 16px;display:flex;align-items:center;gap:10px;}
+.spec-title::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--accent);}
+.spec-table{
+  width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);
+}
+.spec-table tr{border-bottom:1px solid var(--border);}
+.spec-table tr:last-child{border-bottom:none;}
+.spec-table td{padding:16px 22px;vertical-align:top;}
+.spec-table td.label{font-weight:700;color:var(--primary);width:34%;white-space:nowrap;}
+.spec-table td.desc{color:var(--text-soft);font-size:15px;}
+
+/* ---------- 5b. POWER PLANT SOLUTIONS ---------- */
+.powerplant{
+  background:
+    linear-gradient(135deg,rgba(10,58,130,.92),rgba(6,42,94,.95)),
+    url('<?= BASE_URL ?>/Public/assets/images/hero-welding.jpg') center/cover no-repeat;
+  color:#fff;
+}
+.powerplant .container{max-width:820px;text-align:center;}
+.powerplant h2{font-size:32px;margin-bottom:16px;}
+.powerplant p{font-size:17px;color:#dbe4f5;max-width:640px;margin:0 auto;}
 
 /* ---------- 6. KEUNGGULAN ---------- */
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;}
@@ -163,6 +192,9 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
   .nav-menu.open{display:flex;}
   .nav-toggle{display:inline-block;}
   .about,.card-grid,.values,.contact .section-inner{grid-template-columns:1fr;}
+    .brands .dist-logos{grid-template-columns:repeat(2,1fr);}
+    .spec-table td{display:block;width:100%;padding:12px 16px;}
+    .spec-table td.label{white-space:normal;}
 }
 </style>
 </head>
@@ -175,44 +207,45 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
     <a href="#" class="logo"><img src="<?= BASE_URL ?>/Public/assets/images/sni.jpg" alt="PT. Seoul Nikko Indonesia" /></a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu">&#9776;</button>
     <ul class="nav-menu" id="nav-menu">
-      <li><a href="#tentang">Tentang</a></li>
-      <li><a href="#layanan">Layanan</a></li>
-      <li><a href="#keunggulan">Keunggulan</a></li>
-      <li><a href="#kontak">Kontak</a></li>
-      <li><a href="#kontak" class="btn-cta"><p class="text-minta-penawaran">Minta Penawaran</p></a></li>
+      <li><a href="#tentang">About us</a></li>
+      <li><a href="#layanan">Product</a></li>
+      <li><a href="#powerplant">Power Plants</a></li>
+      <li><a href="#keunggulan">Superiority</a></li>
+      <li><a href="#kontak">Contact</a></li>
+      <li><a href="#kontak" class="btn-cta"><p class="text-minta-penawaran">Request Quote</p></a></li>
     </ul>
   </div>
 </nav>
 
 <!-- ========== 2. HERO (judul utama) ========== -->
 <header class="hero">
-  <h1>Mitra Terpercaya Material Las<br>&amp; Suku Cadang Industri</h1>
-  <p>Distributor resmi merek las dunia — melayani pabrik, galangan kapal, dan proyek industri di seluruh Indonesia sejak 2007.</p>
+  <h1>Ultimate Welding Materials <br> for Special Applications</h1>
+  <p>Special welding consumables, industrial tools, and power plant parts for factories, shipyards, and industrial projects across Indonesia. Based at LTC Glodok, Jakarta, since 2007.</p>
   <a href="https://wa.me/62XXXXXXXXXX" class="btn-hero filled">Chat WhatsApp</a>
-  <a href="#layanan" class="btn-hero outline">Lihat Layanan</a>
+  <a href="#layanan" class="btn-hero outline">View Products</a>
 </header>
-
-<!-- ========== 3. BRAND (merek yang didistribusikan) ========== -->
-<div class="brands">
-  <div class="container">
-    <span>Distributor resmi:</span>
-    <strong>NICHIA</strong><strong>Nikkei Aluminium</strong><strong>KISWEL</strong>
-    <strong>Hyundai Welding</strong><strong>Harris</strong><strong>Kennametal</strong>
-  </div>
-</div>
 
 <!-- ========== 4. TENTANG (profil singkat) ========== -->
 <section class="section" id="tentang">
   <div class="container about">
     <div class="about-text">
-      <h2>Tentang Kami</h2>
-      <p><strong>PT. Seoul Nikko Indonesia</strong> adalah distributor material las khusus dan suku cadang industri yang berkedudukan di <strong>LTC Glodok, Jakarta</strong>, sejak tahun 2007.</p>
-      <p>Kami memasok <strong>bahan las</strong> (elektroda, kawat las, flux) untuk berbagai aplikasi — dari baja karbon, stainless, hingga paduan nikel — serta <strong>suku cadang tahan aus untuk pembangkit listrik</strong> (coal mill &amp; boiler).</p>
-      <p>Seluruh produk berasal dari pabrikan ternama Korea dan Jepang dengan kualitas setara OEM.</p>
+      <h2>About Us</h2>
+      <p><strong>To be Indonesia's most trusted partner for welding materials and industrial parts.</strong></p>
     </div>
-    <div class="about-card">
-      <h3>Visi Kami</h3>
-      <p>Menjadi mitra material las dan suku cadang industri yang paling dipercaya di Indonesia — melayani dari bengkel kecil hingga proyek nasional.</p>
+    <div class="about-cards">
+          <div class="about-card">
+            <h3>The right material</h3>
+            <p>We don't just sell products. We recommend the material that fits your application and working conditions.</p>
+          </div>
+          <div class="about-card">
+            <h3>Fast, reliable supply</h3>
+            <p>Quick quotations and delivery dates we keep, because plant downtime is expensive.</p>
+          </div>
+          <div class="about-card">
+            <h3>Long-term partnership</h3>
+            <p>From small workshops to national projects, we aim to grow together with Indonesian industry.</p>
+          </div>
+        </div>
     </div>
   </div>
 </section>
@@ -221,28 +254,76 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
 <section class="section services" id="layanan">
   <div class="container">
     <div class="title">
-      <h2>Layanan &amp; Produk Kami</h2>
-      <p>Lengkap untuk kebutuhan bengkel, fabrikasi, hingga pemeliharaan pabrik.</p>
+      <h2>Products</h2>
+      <p>From mild steel electrodes to nickel and titanium alloys, plus the tools and supporting materials your workshop or site needs.</p>
     </div>
-    <div class="card-grid">
-      <div class="card">
-        <div class="icon">&#9889;</div>
-        <h3>Bahan Las</h3>
-        <p>Elektroda &amp; kawat las baja karbon, stainless, hardfacing, tahan panas, besi cor, dan logam non-besi.</p>
-      </div>
-      <div class="card">
-        <div class="icon">&#128736;</div>
-        <h3>Peralatan &amp; Mesin Las</h3>
-        <p>Mesin las, aksesori, alat ukur, kompresor, generator, dan perkakas industri pendukung.</p>
-      </div>
-      <div class="card">
-        <div class="icon">&#127981;</div>
-        <h3>Suku Cadang Pembangkit</h3>
-        <p>Roll tire, table liner, throat ring, pelat hardfacing, dan pelapis keramik untuk PLTU.</p>
-      </div>
-    </div>
+    
+            <h3 class="spec-title">Welding Consumable</h3>
+            <table class="spec-table">
+              <tr>
+                <td class="label">Mild &amp; High-Tensile Steel</td>
+                <td class="desc">Including low-alloy steel for structures and pressure vessels.</td>
+              </tr>
+              <tr>
+                <td class="label">Stainless Steel</td>
+                <td class="desc">Stainless, duplex, and super duplex.</td>
+              </tr>
+              <tr>
+                <td class="label">Hard Surfacing</td>
+                <td class="desc">Wear-resistant overlays for parts &amp; moulding.</td>
+              </tr>
+              <tr>
+                <td class="label">Heat-Resistant Steel</td>
+                <td class="desc">For boilers, steam piping, and high temperatures.</td>
+              </tr>
+              <tr>
+                <td class="label">Cast Iron</td>
+                <td class="desc">Repair of cast iron components.</td>
+              </tr>
+              <tr>
+                <td class="label">Non-Ferrous Metals</td>
+                <td class="desc">Nickel, copper, aluminium, and titanium.</td>
+              </tr>
+              <tr>
+                <td class="label">Brazing &amp; Thermal Spray</td>
+                <td class="desc">Including wire for micro laser welding.</td>
+              </tr>
+            </table>
+
+            <h3 class="spec-title">Tools &amp; Materials</h3>
+            <table class="spec-table">
+              <tr>
+                <td class="label" colspan="2">Welding Accessories &amp; Machines</td>
+              </tr>
+              <tr>
+                <td class="label">Machines &amp; Tools</td>
+                <td class="desc">Compressors, generators, hand tools.</td>
+              </tr>
+              <tr>
+                <td class="label" colspan="2">Measuring Tools</td>
+              </tr>
+              <tr>
+                <td class="label">Industrial Safety</td>
+                <td class="desc">Fire-fighting and safety equipment.</td>
+              </tr>
+              <tr>
+                <td class="label">Steel Materials</td>
+                <td class="desc">Steel plate, H-beam, scaffolding.</td>
+              </tr>
+              <tr>
+                <td class="label" colspan="2">Lifting &amp; Handling Equipment</td>
+              </tr>
+            </table>
   </div>
 </section>
+
+  <!-- ========== 5c. POWER PLANT SOLUTIONS ========== -->
+  <section class="section powerplant" id="powerplant">
+    <div class="container">
+      <h2>Power Plant Solutions</h2>
+      <p>Core spareparts for coal-fired power plants — boiler burner, pulverizer, valves and environmental equipment. Korean manufacturing quality, supported locally in Indonesia.</p>
+    </div>
+  </section>
 
 <!-- ========== 6. KEUNGGULAN (alasan memilih) ========== -->
 <section class="section" id="keunggulan">
@@ -289,7 +370,23 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
   </div>
 </section>
 
-<!-- ========== 8. FOOTER ========== -->
+<!-- ========== 8. DISTRIBUTOR (logo merek) ========== -->
+<section class="brands" id="distributor">
+  <div class="container">
+    <div class="dist-title">
+      <h2>Official Distributor</h2>
+    </div>
+    <div class="dist-logos">
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/nicia.png" alt="NICHIA" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/nikeial.png" alt="Nikkei Aluminium" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/kiswel.png" alt="KISWEL" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/hyundai.png" alt="Hyundai Welding" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/harris.png" alt="Harris" />
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. FOOTER ========== -->
 <footer>
   <p>&copy; 2026 PT. Seoul Nikko Indonesia — Jakarta, Indonesia</p>
 </footer>
