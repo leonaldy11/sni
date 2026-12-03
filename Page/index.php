@@ -196,6 +196,158 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
     .spec-table td{display:block;width:100%;padding:12px 16px;}
     .spec-table td.label{white-space:normal;}
 }
+
+/* ---------- PRODUCT ACCORDION ---------- */
+.product-accordion {
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.product-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border: none;
+    background: #fff;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.product-toggle:hover,
+.product-toggle.active {
+    background: var(--bg-soft);
+}
+
+.product-toggle .arrow {
+    transition: transform .3s ease;
+}
+
+.product-toggle.active .arrow {
+    transform: rotate(180deg);
+}
+
+.product-content {
+    display: none;
+    padding: 0 20px 20px;
+}
+
+.product-content.show {
+    display: block;
+}
+
+.product-description {
+    color: var(--text-soft);
+    font-size: 14px;
+    margin: -5px 0 12px;
+}
+
+/* //contact section */
+.contact .section-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+.company-contact {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    background: rgba(255,255,255,.06);
+}
+
+.sales-section,
+.company-contact {
+    min-width: 0;
+    height: 100%;
+}
+
+@media (max-width: 760px) {
+    .contact .section-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
+/* ---------- SALES TABLE ---------- */
+.sales-list {
+    margin-top: 15px;
+    overflow-x: auto;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+}
+
+.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+    font-size: 14px;
+}
+
+.sales-table th {
+    background: rgba(255,255,255,.12);
+    color: var(--accent);
+    text-align: left;
+    padding: 14px 18px;
+}
+
+.sales-table td {
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.sales-table td:first-child {
+    font-weight: 600;
+}
+
+.sales-table th:last-child,
+.sales-table td:last-child {
+    text-align: center;
+    width: 35%;
+}
+
+.sales-table tbody tr:hover {
+    background: rgba(255,255,255,.1);
+}
+
+/* WHATSAPP BUTTON */
+.sales-wa {
+    display: inline-block;
+    background: #25D366;
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sales-wa:hover {
+    background: #1eb958;
+    color: #fff;
+}
+
+/* RESPONSIVE SALES TABLE */
+@media (max-width: 480px) {
+    .sales-table {
+        font-size: 12px;
+    }
+
+    .sales-table th,
+    .sales-table td {
+        padding: 12px 10px;
+    }
+}
 </style>
 </head>
 <body>
@@ -209,8 +361,8 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
     <ul class="nav-menu" id="nav-menu">
       <li><a href="#tentang">About us</a></li>
       <li><a href="#layanan">Product</a></li>
-      <li><a href="#powerplant">Power Plants</a></li>
-      <li><a href="#keunggulan">Superiority</a></li>
+      <!-- <li><a href="#powerplant">Power Plants</a></li> -->
+      <!-- <li><a href="#keunggulan">Superiority</a></li> -->
       <li><a href="#kontak">Contact</a></li>
       <li><a href="#kontak" class="btn-cta"><p class="text-minta-penawaran">Request Quote</p></a></li>
     </ul>
@@ -257,76 +409,225 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
       <h2>Products</h2>
       <p>From mild steel electrodes to nickel and titanium alloys, plus the tools and supporting materials your workshop or site needs.</p>
     </div>
-    
-            <h3 class="spec-title">Welding Consumable</h3>
-            <table class="spec-table">
-              <tr>
-                <td class="label">Mild &amp; High-Tensile Steel</td>
-                <td class="desc">Including low-alloy steel for structures and pressure vessels.</td>
-              </tr>
-              <tr>
-                <td class="label">Stainless Steel</td>
-                <td class="desc">Stainless, duplex, and super duplex.</td>
-              </tr>
-              <tr>
-                <td class="label">Hard Surfacing</td>
-                <td class="desc">Wear-resistant overlays for parts &amp; moulding.</td>
-              </tr>
-              <tr>
-                <td class="label">Heat-Resistant Steel</td>
-                <td class="desc">For boilers, steam piping, and high temperatures.</td>
-              </tr>
-              <tr>
-                <td class="label">Cast Iron</td>
-                <td class="desc">Repair of cast iron components.</td>
-              </tr>
-              <tr>
-                <td class="label">Non-Ferrous Metals</td>
-                <td class="desc">Nickel, copper, aluminium, and titanium.</td>
-              </tr>
-              <tr>
-                <td class="label">Brazing &amp; Thermal Spray</td>
-                <td class="desc">Including wire for micro laser welding.</td>
-              </tr>
-            </table>
 
-            <h3 class="spec-title">Tools &amp; Materials</h3>
+    <div class="product-accordion">
+
+        <!-- WELDING CONSUMABLE -->
+        <button class="product-toggle" type="button">
+            <span>Welding Consumable</span>
+            <span class="arrow">&#9660;</span>
+        </button>
+
+        <div class="product-content">
             <table class="spec-table">
-              <tr>
-                <td class="label" colspan="2">Welding Accessories &amp; Machines</td>
-              </tr>
-              <tr>
-                <td class="label">Machines &amp; Tools</td>
-                <td class="desc">Compressors, generators, hand tools.</td>
-              </tr>
-              <tr>
-                <td class="label" colspan="2">Measuring Tools</td>
-              </tr>
-              <tr>
-                <td class="label">Industrial Safety</td>
-                <td class="desc">Fire-fighting and safety equipment.</td>
-              </tr>
-              <tr>
-                <td class="label">Steel Materials</td>
-                <td class="desc">Steel plate, H-beam, scaffolding.</td>
-              </tr>
-              <tr>
-                <td class="label" colspan="2">Lifting &amp; Handling Equipment</td>
-              </tr>
+                <tr>
+                    <td class="label">Mild &amp; High-Tensile Steel</td>
+                    <td class="desc">Including low-alloy steel for structures and pressure vessels.</td>
+                </tr>
+                <tr>
+                    <td class="label">Stainless Steel</td>
+                    <td class="desc">Stainless, duplex, and super duplex.</td>
+                </tr>
+                <tr>
+                    <td class="label">Hard Surfacing</td>
+                    <td class="desc">Wear-resistant overlays for parts &amp; moulding.</td>
+                </tr>
+                <tr>
+                    <td class="label">Heat-Resistant Steel</td>
+                    <td class="desc">For boilers, steam piping, and high temperatures.</td>
+                </tr>
+                <tr>
+                    <td class="label">Cast Iron</td>
+                    <td class="desc">Repair of cast iron components.</td>
+                </tr>
+                <tr>
+                    <td class="label">Non-Ferrous Metals</td>
+                    <td class="desc">Nickel, copper, aluminium, and titanium.</td>
+                </tr>
+                <tr>
+                    <td class="label">Brazing &amp; Thermal Spray</td>
+                    <td class="desc">Including wire for micro laser welding.</td>
+                </tr>
             </table>
+        </div>
+
+    </div>
+    <div class="product-accordion">
+        <!-- TOOLS & MATERIALS -->
+        <button class="product-toggle" type="button">
+            <span>Tools &amp; Materials</span>
+            <span class="arrow">&#9660;</span>
+        </button>
+
+        <div class="product-content">
+            <table class="spec-table">
+                <tr>
+                    <td class="label" colspan="2">Welding Accessories &amp; Machines</td>
+                </tr>
+                <tr>
+                    <td class="label">Machines &amp; Tools</td>
+                    <td class="desc">Compressors, generators, hand tools.</td>
+                </tr>
+                <tr>
+                    <td class="label" colspan="2">Measuring Tools</td>
+                </tr>
+                <tr>
+                    <td class="label">Industrial Safety</td>
+                    <td class="desc">Fire-fighting and safety equipment.</td>
+                </tr>
+                <tr>
+                    <td class="label">Steel Materials</td>
+                    <td class="desc">Steel plate, H-beam, scaffolding.</td>
+                </tr>
+                <tr>
+                    <td class="label" colspan="2">Lifting &amp; Handling Equipment</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+<!-- POWER PLANT SOLUTIONS -->
+<div class="product-accordion">
+
+    <button class="product-toggle" type="button">
+        <span>Power Plant Solutions</span>
+        <span class="arrow">&#9660;</span>
+    </button>
+
+    <div class="product-content">
+
+        <!-- Coal Mill / Pulverizer Parts -->
+        <h3 class="spec-title">Coal Mill / Pulverizer Parts</h3>
+        <p class="product-description">
+            New wear parts, plus hardfacing of worn parts for longer service life.
+        </p>
+
+        <table class="spec-table">
+            <tr>
+                <td class="label">Roll Tire</td>
+                <td class="desc">Grinding roller for coal; supplied new or re-hardfaced.</td>
+            </tr>
+            <tr>
+                <td class="label">Table Liner</td>
+                <td class="desc">Liner for the grinding table where the rolls crush the coal.</td>
+            </tr>
+            <tr>
+                <td class="label">Throat Ring</td>
+                <td class="desc">Directs primary air flow around the grinding table.</td>
+            </tr>
+            <tr>
+                <td class="label">Dynamic Classifier</td>
+                <td class="desc">Separates pulverized coal by fineness before it goes to the burners.</td>
+            </tr>
+            <tr>
+                <td class="label">Grinding Segment</td>
+                <td class="desc">Cast and machined grinding segments, ready to install.</td>
+            </tr>
+            <tr>
+                <td class="label">Hardfaced Liner</td>
+                <td class="desc">Hardfaced liners for fast-wearing areas.</td>
+            </tr>
+            <tr>
+                <td class="label">Joint Assembly</td>
+                <td class="desc">Mill tie rod and joint assemblies, dimension-checked before delivery.</td>
+            </tr>
+        </table>
+
+        <!-- Boiler Burner Parts -->
+        <h3 class="spec-title">Boiler Burner Parts</h3>
+        <p class="product-description">
+            Heat- and wear-resistant steel castings, machined and assembled,
+            made to drawing or sample.
+        </p>
+
+        <table class="spec-table">
+            <tr>
+                <td class="label">PC Concentrator</td>
+                <td class="desc">Concentrates the pulverized-coal stream at the burner tip.</td>
+            </tr>
+            <tr>
+                <td class="label">Flame Stabilizing Ring</td>
+                <td class="desc">Keeps the flame stable at the burner mouth.</td>
+            </tr>
+            <tr>
+                <td class="label">Venturi</td>
+                <td class="desc">Evens out the flow of the air and coal mixture.</td>
+            </tr>
+            <tr>
+                <td class="label">Primary Elbow</td>
+                <td class="desc">Primary air pipe elbow, resistant to wear from coal flow.</td>
+            </tr>
+            <tr>
+                <td class="label">Wearing Plate</td>
+                <td class="desc">Replaceable plates at the burner's heaviest wear points.</td>
+            </tr>
+            <tr>
+                <td class="label">Rod Protector</td>
+                <td class="desc">Protective sleeves that shield burner rods from heat and abrasion.</td>
+            </tr>
+        </table>
+
+        <!-- Valves -->
+        <h3 class="spec-title">Valves</h3>
+        <p class="product-description">
+            Equivalent replacements by tag, size, pressure class and material:
+            ASME Class 150–4500, A105, A182 F22/F91/F92 and stainless steel.
+        </p>
+
+        <table class="spec-table">
+            <tr>
+                <td class="label">Gate Valve</td>
+                <td class="desc">Full open/close service on high-pressure steam and feedwater lines.</td>
+            </tr>
+            <tr>
+                <td class="label">Globe Valve</td>
+                <td class="desc">Flow regulation on steam, boiler drain and vent lines.</td>
+            </tr>
+            <tr>
+                <td class="label">Check Valve</td>
+                <td class="desc">Prevents backflow in water and steam systems.</td>
+            </tr>
+            <tr>
+                <td class="label">Ball &amp; Butterfly Valve</td>
+                <td class="desc">For cooling water and auxiliary lines; metal-seated ball valves for severe service.</td>
+            </tr>
+        </table>
+
+        <!-- Wear & Corrosion Protection -->
+        <h3 class="spec-title">Wear &amp; Corrosion Protection</h3>
+        <p class="product-description">
+            Overlays and coatings that extend the life of high-wear power plant components.
+        </p>
+
+        <table class="spec-table">
+            <tr>
+                <td class="label">Hardfacing Plate</td>
+                <td class="desc">Steel plate with chromium carbide overlay for high-abrasion areas.</td>
+            </tr>
+            <tr>
+                <td class="label">Overlay Pipe</td>
+                <td class="desc">Hardfaced pipe for coal and ash transport lines.</td>
+            </tr>
+            <tr>
+                <td class="label">Ceramic Lining</td>
+                <td class="desc">Wear and impact protection for chutes, elbows and ducts.</td>
+            </tr>
+            <tr>
+                <td class="label">Thermal Spray Coating</td>
+                <td class="desc">Anti-oxidation and anti-corrosion coating for boiler tubes.</td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+
+
   </div>
 </section>
 
-  <!-- ========== 5c. POWER PLANT SOLUTIONS ========== -->
-  <section class="section powerplant" id="powerplant">
-    <div class="container">
-      <h2>Power Plant Solutions</h2>
-      <p>Core spareparts for coal-fired power plants — boiler burner, pulverizer, valves and environmental equipment. Korean manufacturing quality, supported locally in Indonesia.</p>
-    </div>
-  </section>
 
 <!-- ========== 6. KEUNGGULAN (alasan memilih) ========== -->
-<section class="section" id="keunggulan">
+<!-- <section class="section" id="keunggulan">
   <div class="container">
     <div class="title">
       <h2>Kenapa Memilih Kami?</h2>
@@ -350,25 +651,131 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ========== 7. KONTAK ========== -->
+
 <section class="section contact" id="kontak">
-  <div class="container section-inner">
-    <div>
-      <h2>Butuh Penawaran?</h2>
-      <p>Kirim daftar kebutuhan, nomor part, atau gambar teknis Anda. Tim kami akan segera membalas dengan penawaran harga.</p>
-      <!-- GANTI 62XXXXXXXXXX dengan nomor WhatsApp aktif, contoh: https://wa.me/6281234567890 -->
-      <a href="https://wa.me/62XXXXXXXXXX" class="wa-btn" target="_blank" rel="noopener">Chat via WhatsApp</a>
+    <div class="container section-inner">
+        <!-- KOLOM KIRI: SALES -->
+        <div class="sales-section">
+            <!-- <h2>Butuh Penawaran?</h2>
+            <p>
+                Kirim daftar kebutuhan, nomor part, atau gambar teknis Anda.
+                Tim kami akan segera membalas dengan penawaran harga.
+            </p> -->
+
+            <div class="sales-contact">
+                <h3>Contact Our Sales Team</h3>
+                <p>Please select a sales representative.</p>
+                
+              <div class="sales-list">
+
+                  <table class="sales-table">
+                      <thead>
+                          <tr>
+                              <th>Sales Name</th>
+                              <th>Division</th>
+                              <th>Contact</th>
+                          </tr>
+                      </thead>
+
+                      <tbody>
+                          <tr>
+                              <td>Nama Sales 1</td>
+                              <td>Division 1</td>
+                              <td>
+                                  <a href="https://wa.me/6281234567890"
+                                    target="_blank" rel="noopener"
+                                    class="sales-wa">
+                                      <span>WhatsApp ↗</span>
+                                  </a>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>Nama Sales 2</td>
+                              <td>Division 2</td>
+                              <td>
+                                  <a href="https://wa.me/6281234567891"
+                                    target="_blank" rel="noopener"
+                                    class="sales-wa">
+                                      <span>WhatsApp ↗</span>
+                                  </a>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>Nama Sales 3</td>
+                              <td>Division 3</td>
+                              <td>
+                                  <a href="https://wa.me/6281234567892"
+                                    target="_blank" rel="noopener"
+                                    class="sales-wa">
+                                      <span>WhatsApp ↗</span>
+                                  </a>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>Nama Sales 4</td>
+                              <td>Division 4</td>
+                              <td>
+                                  <a href="https://wa.me/6281234567893"
+                                    target="_blank" rel="noopener"
+                                    class="sales-wa">
+                                      <span>WhatsApp ↗</span>
+                                  </a>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>Nama Sales 5</td>
+                              <td>Division 5</td>
+                              <td>
+                                  <a href="https://wa.me/6281234567894"
+                                    target="_blank" rel="noopener"
+                                    class="sales-wa">
+                                      <span>WhatsApp ↗</span>
+                                  </a>
+                              </td>
+                          </tr>
+                      </tbody>
+                  </table>
+              </div>
+            </div>
+        </div>
+
+        <!-- KOLOM KANAN: INFORMASI PERUSAHAAN -->
+        <div class="company-contact">
+            <h2>Our Office</h2>
+            <p>Contact information PT. Seoul Nikko Indonesia.</p>
+
+            <ul class="contact-info">
+                <li>
+                    <strong>Address</strong>
+                    LTC Glodok Lt. GF2 Blok RA 70,
+                    Jl. Hayam Wuruk No. 127,
+                    Jakarta Barat 11180
+                </li>
+
+                <li>
+                    <strong>Phone</strong>
+                    <a href="tel:+622126071148">021 2607 1148</a> /
+                    <a href="tel:+622126071149">021 2607 1149</a>
+                </li>
+                <li>
+                    <strong>Email</strong>
+                    <a href="mailto:adm@seoulnikko.com">
+                        adm@seoulnikko.com
+                    </a>
+                </li>
+            </ul>
+        </div>
+
     </div>
-    <ul class="contact-info">
-      <li><strong>Alamat</strong>LTC Glodok Lt. GF2 Blok RA 70, Jl. Hayam Wuruk No. 127, Jakarta Barat 11180</li>
-      <li><strong>Telepon</strong><a href="tel:+622126071148">021 2607 1148</a> / <a href="tel:+622126071149">021 2607 1149</a></li>
-      <li><strong>Fax</strong>021 2607 1158</li>
-      <li><strong>Email</strong><a href="mailto:adm@seoulnikko.com">adm@seoulnikko.com</a></li>
-    </ul>
-  </div>
 </section>
+
 
 <!-- ========== 8. DISTRIBUTOR (logo merek) ========== -->
 <section class="brands" id="distributor">
@@ -397,6 +804,22 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
   var menu = document.getElementById('nav-menu');
   toggle.addEventListener('click', function () {
     menu.classList.toggle('open');
+  });
+
+  // Product Accordion
+  var productToggles = document.querySelectorAll('.product-toggle');
+  productToggles.forEach(function(button) {
+
+      button.addEventListener('click', function() {
+
+          var content = this.nextElementSibling;
+
+          // Toggle hanya elemen yang diklik
+          this.classList.toggle('active');
+          content.classList.toggle('show');
+
+      });
+
   });
 </script>
 </body>
