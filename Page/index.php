@@ -96,7 +96,7 @@ section[id]{scroll-margin-top:80px;} /* agar judul tidak tertutup navbar saat di
 .brands .dist-title{text-align:center;margin-bottom:44px;}
 .brands .dist-title h2{font-size:30px;color:var(--primary);margin-bottom:8px;}
 .brands .dist-title p{color:var(--text-soft);max-width:560px;margin:0 auto;font-size:15px;}
-.brands .dist-logos{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:center;}
+.brands .dist-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;align-items:center;}
 .brands .dist-logos img{
   height:60px;width:auto;max-width:170px;object-fit:contain;justify-self:center;
 }
@@ -172,6 +172,8 @@ section[id]{scroll-margin-top:80px;} /* agar judul tidak tertutup navbar saat di
 .contact-info li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);}
 .contact-info strong{color:var(--accent);display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px;}
 .contact-info a:hover{color:var(--accent);}
+.address-link{display:inline-block;text-decoration:underline;text-underline-offset:3px;transition:color .2s;}
+.address-link:hover{color:var(--accent);}
 .wa-btn{
   display:inline-block;margin-top:24px;background:#25D366;color:#fff;
   padding:14px 26px;border-radius:8px;font-weight:700;
@@ -754,15 +756,18 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
             <ul class="contact-info">
                 <li>
                     <strong>Address</strong>
-                    LTC Glodok Lt. GF2 Blok RA 70,
-                    Jl. Hayam Wuruk No. 127,
-                    Jakarta Barat 11180
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lindeteves%20Trade%20Center%20Glodok%2C%20Jl.%20Hayam%20Wuruk%20No.%20127%2C%20Jakarta%20Barat"
+                       target="_blank" rel="noopener"
+                       class="address-link"
+                       title="Buka di Google Maps">
+                        Lindeteves Trade Center (LTC) Glodok, Jl. Hayam Wuruk No. 127 Blok RA70 & Blok C10 No. 30, Jakarta Barat, DKI Jakarta. ↗
+                    </a>
                 </li>
 
                 <li>
                     <strong>Phone</strong>
                     <a href="tel:+622126071148">021 2607 1148</a> /
-                    <a href="tel:+622126071149">021 2607 1149</a>
+                    <a href="tel:+622126071158">021 2607 1158</a>
                 </li>
                 <li>
                     <strong>Email</strong>
@@ -789,6 +794,13 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
       <img src="<?= BASE_URL ?>/Public/assets/images/distributor/kiswel.png" alt="KISWEL" />
       <img src="<?= BASE_URL ?>/Public/assets/images/distributor/hyundai.png" alt="Hyundai Welding" />
       <img src="<?= BASE_URL ?>/Public/assets/images/distributor/harris.png" alt="Harris" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/kenna_metal.jpeg" alt="Kenna Metal" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/elektrosa.png" alt="Elektrosa" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/jpn.png" alt="JPN" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/kobelco.png" alt="Kobelco" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/oxford.png" alt="Oxford" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/sorex.png" alt="Sorex" />
+      <img src="<?= BASE_URL ?>/Public/assets/images/distributor/yunchang.png" alt="Yunchang" />
     </div>
   </div>
 </section>
