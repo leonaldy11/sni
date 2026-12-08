@@ -375,7 +375,7 @@ footer{background:#06213f;color:#9fb0c8;text-align:center;padding:24px 0;font-si
 <header class="hero">
   <h1>Ultimate Welding Materials <br> for Special Applications</h1>
   <p>Special welding consumables, industrial tools, and power plant parts for factories, shipyards, and industrial projects across Indonesia. Based at LTC Glodok, Jakarta, since 2007.</p>
-  <a href="https://wa.me/62XXXXXXXXXX" class="btn-hero filled">Chat WhatsApp</a>
+  <a href="#kontak" class="btn-hero filled">Chat WhatsApp</a>
   <a href="#layanan" class="btn-hero outline">View Products</a>
 </header>
 
